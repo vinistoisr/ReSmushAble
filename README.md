@@ -86,7 +86,11 @@ The reMarkable 2 doesn't have an app store or browser, so ReSmushAble works alon
 
 ### Notes & Limits
 - While ReSmushAble is open, the tablet cannot sleep; the app automatically exits back to your notes after **10 minutes** of inactivity (or 2 hours max).
-- A reMarkable firmware update clears `/etc/systemd/system/wordpile-watcher.service`, while leaving `/home/root/wordpile` and your `save.ini` intact. Re-run `./deploy.sh` after an OS update to re-enable the launcher.
+- **Firmware updates:** Because the reMarkable 2 uses A/B root partitions, an OS update clears `/etc/systemd/system/wordpile-watcher.service`, while leaving `/home/root/wordpile` (puzzles, binaries, `save.ini`) and the **ReSmushAble** PDF intact. To re-enable launching after an update without rebuilding, run:
+  ```sh
+  ssh root@10.11.99.1 'cp /home/root/wordpile/wordpile-watcher.service /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now wordpile-watcher'
+  ```
+  *(Or simply re-run `./deploy.sh`. Turning off Automatic updates in Settings → General → Software lets you update when you're at your computer.)*
 
 ---
 

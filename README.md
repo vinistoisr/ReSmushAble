@@ -1,6 +1,6 @@
 # ReSmushAble
 
-A native, offline daily word game for the **reMarkable 2** e-ink tablet, inspired by Hank Green's *Smush*.
+A native, offline daily word game for the **reMarkable 2** e-ink tablet, inspired by Hank Green's [Smush](https://www.hankgreen.com/smush).
 
 Build words from nine letter tiles with limited uses, chase a rotating `x2` multiplier, hunt for the all-letters word (`x4`), and spend every use on the board for a `+50` **clean plate** bonus. Ships with **400 unique daily puzzles** (`2026-11-28` through `2028-01-01`), zero internet required, and launches directly by opening a **ReSmushAble** document in *My files* (or holding five fingers on the screen).
 
@@ -111,6 +111,6 @@ uv run --with reportlab python gen/make_doc.py ReSmushAble.pdf
 ## Credits & License
 
 - **Code:** [MIT License](LICENSE).
-- **Inspiration:** Inspired by Hank Green's daily word game *Smush* (independent implementation and puzzle set).
+- **Inspiration:** Inspired by Hank Green's daily word game [Smush](https://www.hankgreen.com/smush) (independent implementation and puzzle set).
 - **Word data:** [ENABLE](gen/enable1.txt) word list (public domain), [LDNOOBW](gen/blocklist.txt) blocklist (CC-BY 4.0), and [`wordfreq`](https://github.com/rspeer/wordfreq) for familiarity scoring.
 - **Test font:** [Noto Sans](test/fonts/NotoSans-VariableFont_wdth,wght.ttf) (SIL Open Font License 1.1, used only for PC screenshot tests; the tablet uses its built-in system font).

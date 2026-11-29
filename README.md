@@ -2,7 +2,7 @@
 
 A native, offline daily word game for the **reMarkable 2** e-ink tablet, inspired by Hank Green's [Smush](https://www.hankgreen.com/smush).
 
-Build words from nine letter tiles with limited uses, chase a rotating `x2` multiplier, hunt for the all-letters word (`x4`), and spend every use on the board for a `+50` **clean plate** bonus. Ships with **400 unique daily puzzles** (`2026-11-28` through `2028-01-01`), zero internet required, and launches directly by opening a **ReSmushAble** document in *My files* (or holding five fingers on the screen).
+Build words from nine letter tiles with limited uses, chase a rotating `x2` multiplier, hunt for the all-letters word (`x4`), and spend every use on the board for a `+50` **clean plate** bonus. Ships with **400 unique daily puzzles** (`2026-11-28` through `2028-01-01`), zero internet required, and launches directly by opening a **ReSmushAble** document in *My files*.
 
 <p align="center">
   <img src="docs/gameplay.png" width="31%" alt="ReSmushAble gameplay on reMarkable 2" />
@@ -17,7 +17,7 @@ Build words from nine letter tiles with limited uses, chase a rotating `x2` mult
 ## Features
 
 - **Native e-ink UI (Qt 6 / QML):** Crisp high-contrast black-and-white layout designed specifically for the reMarkable 2's 1404×1872 display—no browser, no cloud, no X11/Wayland overhead.
-- **Launch from My files (zero idle battery drain):** Open the **ReSmushAble** PDF in your normal document library to start the game, or hold **five fingers** for 1.5 seconds anywhere. The background watcher sleeps in `poll(..., -1)` with **0 idle CPU wakeups/sec** and ignores palm rests while writing with the stylus.
+- **Launch from My files (zero idle battery drain):** Open the **ReSmushAble** PDF in your normal document library to start the game. The background watcher sleeps in `poll(..., -1)` with **0 idle CPU wakeups/sec** and only scans briefly after screen input.
 - **Live score preview & tap-to-backspace:** See your word's point value and `x2` / `x4` multiplier badge before tapping Enter; tap the word box to backspace.
 - **Shuffle & tiered hints:** Shuffle the 3×3 grid anytime without affecting your game. First **Hint** gives a word's length and first letter; tapping Hint again reveals the second letter and whether it hits `x2`; a third tap moves on to another word.
 - **Clean-plate tracking & reveal:** Tracks remaining uses and whether an all-letters word is still possible. When a puzzle ends without a clean plate, the summary reveals one guaranteed clean-plate solution, and **View board** lets you inspect your final grid and paginated found words.
@@ -80,7 +80,7 @@ Then delete the **ReSmushAble** document in *My files*.
 The reMarkable 2 doesn't have an app store or browser, so ReSmushAble works alongside the stock software without modifying any system files:
 
 - **[launcher/launcher.c](launcher/launcher.c):** A ~4 KB C program that loads QML directly via `dlopen`/`dlsym` against the tablet's own `libQt6*.so.6` libraries (querying `qVersion()` dynamically), so no Qt headers or SDK are needed to cross-compile.
-- **[launcher/watcher.c](launcher/watcher.c):** Lightweight background daemon started by systemd. When idle, it blocks in `poll(..., -1)` with **0 wakeups/sec**. After touch or pen input, it reads a single 2.3 KB scanline from `xochitl`'s framebuffer (`/proc/<pid>/mem`, read-only) to detect the 12-square marker on `ReSmushAble.pdf`, or triggers on a 5-finger 1.5 s hold (suppressed while the pen is near the screen).
+- **[launcher/watcher.c](launcher/watcher.c):** Lightweight background daemon started by systemd. When idle, it blocks in `poll(..., -1)` with **0 wakeups/sec**. After touch or pen input, it reads a single 2.3 KB scanline from `xochitl`'s framebuffer (`/proc/<pid>/mem`, read-only) to detect the 12-square marker on `ReSmushAble.pdf`.
 - **[run.sh](run.sh):** Closes the launch PDF cleanly, waits until `xochitl` has been up for ≥ 30 s (preventing boot-crash loops), stops `xochitl`, launches QML full-screen on the `epaper` backend with rM2 touch rotation, and always restarts `xochitl` on exit or crash.
 - **[app/](app/):** Pure JS rules ([game.js](app/game.js)), QML UI ([main.qml](app/main.qml), [Tile.qml](app/Tile.qml), [Btn.qml](app/Btn.qml)), and pre-generated daily JSON files ([app/days/](app/days/)).
 

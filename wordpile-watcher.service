@@ -1,0 +1,17 @@
+[Unit]
+Description=ReSmushAble document launcher
+After=xochitl.service
+
+[Service]
+ExecStartPre=/bin/sh -c 'if [ -f /home/root/wordpile/watcher.log ]; then tail -c 32768 /home/root/wordpile/watcher.log > /home/root/wordpile/watcher.log.tmp && mv /home/root/wordpile/watcher.log.tmp /home/root/wordpile/watcher.log; fi'
+ExecStart=/home/root/wordpile/watcher /home/root/wordpile
+WorkingDirectory=/home/root/wordpile
+Restart=always
+RestartSec=5
+# Only stop the watcher itself; a running game cleans up and restarts xochitl on its own.
+KillMode=process
+StandardOutput=append:/home/root/wordpile/watcher.log
+StandardError=append:/home/root/wordpile/watcher.log
+
+[Install]
+WantedBy=multi-user.target

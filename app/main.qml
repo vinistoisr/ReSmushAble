@@ -420,7 +420,7 @@ Window {
                     "Spend every use for a +50 clean plate bonus. Use Shuffle anytime to rearrange the grid.",
                     "Stuck? Tap Hint for a word's length and first letter; tap Hint again for the second letter and whether it uses x2.",
                     "Use < and > beside the date to play past puzzles, and Stats to track your streak and records.",
-                    "To launch ReSmushAble from your notes, open the ReSmushAble document (or hold five fingers on the screen). Exit takes you back."
+                    "To launch ReSmushAble from your notes, open the ReSmushAble document in My files. Exit takes you back."
                 ]
                 Text { font.family: "Noto Sans"; width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 38; text: "•  " + modelData }
             }

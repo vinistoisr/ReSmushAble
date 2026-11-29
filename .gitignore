@@ -1,0 +1,15 @@
+# Compiled ARM binaries (rebuilt by deploy.sh)
+launcher/launcher
+launcher/tap
+launcher/watcher
+
+# Runtime saves and logs
+app/save.ini
+*.log
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db

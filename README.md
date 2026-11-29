@@ -5,10 +5,17 @@ A native, offline daily word game for the **reMarkable 2** e-ink tablet, inspire
 Build words from nine letter tiles with limited uses, chase a rotating `x2` multiplier, hunt for the all-letters word (`x4`), and spend every use on the board for a `+50` **clean plate** bonus. Ships with **400 unique daily puzzles** (`2026-11-28` through `2028-01-01`), zero internet required, and launches directly by opening a **ReSmushAble** document in *My files*.
 
 <p align="center">
-  <img src="docs/gameplay.png" width="31%" alt="ReSmushAble gameplay on reMarkable 2" />
+  <img src="docs/hero.jpg" width="100%" alt="ReSmushAble running on a reMarkable 2 e-ink tablet" />
+</p>
+
+<details>
+<summary>More screenshots (Gameplay, Game Over &amp; Clean-Plate Reveal, Statistics)</summary>
+<p align="center">
+  <img src="docs/gameplay.png" width="31%" alt="ReSmushAble gameplay screen" />
   <img src="docs/gameover.png" width="31%" alt="Game over summary and clean plate reveal" />
   <img src="docs/stats.png" width="31%" alt="Statistics and puzzle history" />
 </p>
+</details>
 
 > **Compatibility:** Tested on **reMarkable 2**, software `3.30.0.115` (Qt `6.10.3`). Other reMarkable models or firmware versions are untested. This is an independent, open-source project and is not affiliated with reMarkable AS or Smush.
 
